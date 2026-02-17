@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ankara — Cumhuriyetin Kalbi</title>
+    <meta name="description" content="Ankara'nın tarihi, kültürü, coğrafyası, ekonomisi ve insanı hakkında en kapsamlı dijital ansiklopedi.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== DESIGN TOKENS ===== */
+        :root {
+            --bg-body:        #F7EFE5;
+            --bg-card:        #FFF8F0;
+            --bg-section:     #FDF4EB;
+            --bg-glass:       rgba(247, 239, 229, 0.85);
+            --bg-dark:        #2E1C0C;
+            --text-primary:   #2A1505;
+            --text-secondary: #8C6040;
+            --text-on-dark:   #F5EAD8;
+            --accent-red:     #C0392B;
+            --accent-terra:   #C46E3D;
+            --accent-sienna:  #8B4513;
+            --accent-cream:   #EDD5B3;
+            --divider:        rgba(139, 99, 72, 0.15);
+            --divider-strong: rgba(139, 99, 72, 0.3);
+            --shadow-sm:      0 2px 12px rgba(139, 69, 19, 0.07);
+            --shadow-md:      0 8px 28px rgba(139, 69, 19, 0.11);
+            --shadow-lg:      0 20px 50px rgba(139, 69, 19, 0.15);
+            --radius-sm:      12px;
+            --radius-md:      20px;
+            --radius-lg:      32px;
+            --container-width: 1200px;
+            --header-height:  64px;
+        }
+        [data-theme="dark"] {
+            --bg-body:        #180E05;
+            --bg-card:        #231408;
+            --bg-section:     #1C1105;
+            --bg-glass:       rgba(24, 14, 5, 0.90);
+            --bg-dark:        #0D0702;
+            --text-primary:   #F5EAD8;
+            --text-secondary: #A07850;
+            --text-on-dark:   #F5EAD8;
+            --accent-cream:   #3D2410;
+            --divider:        rgba(200, 150, 100, 0.12);
+            --divider-strong: rgba(200, 150, 100, 0.22);
+            --shadow-sm:      0 2px 12px rgba(0,0,0,0.35);
+            --shadow-md:      0 8px 28px rgba(0,0,0,0.50);
+            --shadow-lg:      0 20px 50px rgba(0,0,0,0.65);
+        }
+
+        /* ===== RESET ===== */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.4s, color 0.4s;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { display: block; max-width: 100%; }
+
+        /* ===== TYPOGRAPHY ===== */
+        .display-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(44px, 8vw, 96px);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+        }
+        .section-subtitle {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 660px;
+            margin-bottom: 56px;
+            font-weight: 400;
+            line-height: 1.75;
+        }
+        .eyebrow {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-terra);
+            margin-bottom: 10px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            height: var(--header-height);
+            background: var(--bg-glass);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border-bottom: 1px solid var(--divider);
+            z-index: 1000;
+            transition: box-shadow 0.3s;
+        }
+        .nav-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 28px;
+        }
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 900;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .brand-dot { width: 7px; height: 7px; background: var(--accent-red); border-radius: 50%; flex-shrink: 0; }
+        .nav-links { display: flex; gap: 28px; align-items: center; }
+        .nav-links a { font-size: 13px; color: var(--text-secondary); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+
+        /* ===== THEME TOGGLE ===== */
+        .theme-toggle {
+            position: relative;
+            width: 52px; height: 28px;
+            background: var(--accent-cream);
+            border-radius: 100px;
+            border: 1px solid var(--divider-strong);
+            cursor: pointer;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px;
+            width: 18px; height: 18px;
+            background: var(--accent-terra);
+            border-radius: 50%;
+            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        [data-theme="dark"] .theme-toggle::after { transform: translateX(24px); }
+        .t-lbl {
+            position: absolute;
+            top: 50%; transform: translateY(-50%);
+            font-size: 8px; font-weight: 700;
+            pointer-events: none;
+            color: var(--accent-sienna);
+            text-transform: uppercase;
+        }
+        .t-lbl.sun { left: 7px; }
+        .t-lbl.moon { right: 6px; }
+        .flag-icon svg { width: 22px; height: auto; }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            position: relative; background: #000; color: #fff; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(20,8,0,0.70)),
+                        url('image/hero-ankara.jpg') center/cover no-repeat;
+            z-index: 1; transform: scale(1.1); transition: transform 0.1s linear;
+        }
+        .hero-content { z-index: 2; padding: 24px; animation: fadeUp 1.2s cubic-bezier(0.16,1,0.3,1); }
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border: 1px solid rgba(240,217,192,0.45);
+            border-radius: 100px;
+            font-size: 10px; margin-bottom: 28px;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: rgba(240,217,192,0.9);
+        }
+        .hero-sub {
+            margin-top: 22px; font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            max-width: 540px; margin-left: auto; margin-right: auto; line-height: 1.75;
+        }
+        .hero-meta { display: flex; justify-content: center; gap: 40px; margin-top: 44px; }
+        .hero-meta-item { text-align: center; }
+        .hero-meta-item strong { display: block; font-size: 22px; font-weight: 700; }
+        .hero-meta-item span  { font-size: 10px; opacity: 0.5; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 2px; display: block; }
+        .scroll-indicator {
+            position: absolute; bottom: 40px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 2; opacity: 0.5; animation: bounce 2s infinite;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 100px 28px; }
+        .section-header { margin-bottom: 52px; }
+        .section-header.center { text-align: center; }
+        .section-header.center .section-subtitle { margin-left: auto; margin-right: auto; }
+
+        /* ===== STATS ===== */
+        .stats-bar {
+            background: var(--bg-dark);
+            padding: 56px 28px;
+            display: flex; justify-content: space-around; align-items: center;
+            flex-wrap: wrap; gap: 28px;
+        }
+        .stat-item { text-align: center; }
+        .stat-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px; font-weight: 900;
+            color: var(--accent-terra); margin-bottom: 5px; line-height: 1;
+        }
+        .stat-item span { font-size: 11px; color: rgba(240,217,192,0.45); font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; }
+
+        /* ===== BENTO GRID ===== */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 420px 420px;
+            gap: 18px;
+        }
+        .bento-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            position: relative; overflow: hidden;
+            box-shadow: var(--shadow-sm); border: 1px solid var(--divider);
+            transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .bento-card:hover { transform: scale(1.015); box-shadow: var(--shadow-lg); }
+        .bento-card.tall { grid-row: span 2; }
+        .bento-card.wide { grid-column: span 2; }
+        .bento-bg { position: absolute; inset: 0; object-fit: cover; z-index: 1; width: 100%; height: 100%; transition: transform 0.8s ease; }
+        .bento-card:hover .bento-bg { transform: scale(1.07); }
+        .bento-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, transparent 55%); z-index: 2; }
+        .bento-content { position: relative; z-index: 3; color: #fff; padding: 28px; }
+        .bento-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; margin-bottom: 7px; }
+        .bento-desc { font-size: 14px; opacity: 0.78; line-height: 1.55; }
+
+        /* ===== TIMELINE ===== */
+        .timeline-section { background: var(--bg-section); border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+        .timeline-container { max-width: 820px; margin: 0 auto; padding: 20px 20px 60px; position: relative; }
+        .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--divider-strong); transform: translateX(-50%); }
+        .timeline-item { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 80px; position: relative; }
+        .timeline-content {
+            width: 44%; padding: 26px;
+            background: var(--bg-card); border-radius: var(--radius-md);
+            border: 1px solid var(--divider); box-shadow: var(--shadow-sm);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .timeline-content:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .timeline-item:nth-child(odd) .timeline-content { margin-left: auto; }
+        .timeline-dot {
+            width: 16px; height: 16px; background: var(--accent-red);
+            border: 4px solid var(--bg-section); border-radius: 50%;
+            position: absolute; left: 50%; top: 28px;
+            transform: translateX(-50%); z-index: 5;
+        }
+        .year-badge { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: var(--accent-terra); display: block; margin-bottom: 6px; }
+        .timeline-content h3 { font-size: 16px; font-weight: 600; margin-bottom: 7px; }
+        .timeline-content p  { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+        /* ===== MAP ===== */
+        .map-section { background: var(--bg-dark); color: var(--text-on-dark); padding: 100px 0; }
+        .map-section .eyebrow { color: var(--accent-terra); }
+        .map-section .section-title { color: var(--text-on-dark); }
+        .map-interface { display: flex; gap: 36px; height: 560px; margin-top: 48px; }
+        .map-visual {
+            flex: 2; background: rgba(255,255,255,0.04);
+            border-radius: var(--radius-md); position: relative; overflow: hidden;
+            border: 1px solid rgba(240,217,192,0.08);
+        }
+        .map-point {
+            position: absolute; width: 24px; height: 24px;
+            background: rgba(196,110,61,0.25); border-radius: 50%;
+            cursor: pointer; transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            display: flex; justify-content: center; align-items: center;
+        }
+        .map-point::after { content: ''; width: 8px; height: 8px; background: var(--accent-terra); border-radius: 50%; }
+        .map-point:hover, .map-point.active { transform: scale(1.5); background: rgba(196,110,61,0.65); z-index: 10; }
+        .map-point .tooltip {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: rgba(240,217,192,0.95); color: #2A1505;
+            padding: 5px 12px; border-radius: 7px; font-size: 11px; font-weight: 600;
+            white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+        }
+        .map-point:hover .tooltip { opacity: 1; }
+        .map-details { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; }
+        .detail-card { display: none; animation: fadeIn 0.4s ease; }
+        .detail-card.active { display: block; }
+        .detail-card h3 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 12px; color: var(--text-on-dark); line-height: 1.2; }
+        .detail-card p  { color: rgba(240,217,192,0.65); line-height: 1.75; font-size: 14px; }
+        .map-label { position: absolute; bottom: 18px; left: 20px; font-size: 10px; color: rgba(240,217,192,0.25); letter-spacing: 2px; text-transform: uppercase; }
+
+        /* ===== CULTURE TABS ===== */
+        .tabs-header { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+        .tab-btn {
+            padding: 9px 22px; border-radius: 100px;
+            border: 1px solid var(--divider-strong); background: transparent;
+            font-size: 13px; font-weight: 500; cursor: pointer;
+            color: var(--text-secondary); font-family: 'DM Sans', sans-serif; transition: all 0.25s;
+        }
+        .tab-btn.active { background: var(--text-primary); color: var(--bg-body); border-color: var(--text-primary); }
+        .tab-content { display: none; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .tab-content.active { display: grid; }
+        .art-card {
+            background: var(--bg-card); border-radius: var(--radius-sm);
+            overflow: hidden; border: 1px solid var(--divider); box-shadow: var(--shadow-sm);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .art-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-md); }
+        .art-img { height: 185px; object-fit: cover; width: 100%; background: var(--accent-cream); display: block; }
+        .art-img-ph {
+            height: 185px; width: 100%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .art-img-ph span { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: rgba(139,69,19,0.3); letter-spacing: 1px; text-transform: uppercase; text-align: center; padding: 0 16px; }
+        .art-info { padding: 20px; }
+        .art-tag { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-terra); margin-bottom: 5px; }
+        .art-info h3 { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+        .art-info p  { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+        /* ===== INFO CARDS ===== */
+        .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .info-card {
+            background: var(--bg-card); border: 1px solid var(--divider);
+            border-radius: var(--radius-md); padding: 28px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .info-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+        .info-card-icon {
+            width: 44px; height: 44px; background: var(--accent-cream);
+            border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+        }
+        .info-card-icon span { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; color: var(--accent-sienna); letter-spacing: 0; }
+        .info-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 9px; }
+        .info-card p  { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+        /* ===== CLIMATE ===== */
+        .climate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+        .climate-block-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 18px; }
+        .climate-months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+        .climate-month {
+            text-align: center; background: var(--bg-card);
+            border: 1px solid var(--divider); border-radius: 10px; padding: 10px 4px;
+        }
+        .m-name { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); display: block; margin-bottom: 5px; }
+        .m-temp { font-size: 14px; font-weight: 700; color: var(--text-primary); display: block; }
+        .m-type { font-size: 9px; color: var(--accent-terra); margin-top: 3px; display: block; }
+        .climate-note { font-size: 12px; color: var(--text-secondary); margin-top: 14px; line-height: 1.6; }
+        .climate-table { width: 100%; border-collapse: collapse; }
+        .climate-table tr { border-bottom: 1px solid var(--divider); }
+        .climate-table tr:last-child { border-bottom: none; }
+        .climate-table td { padding: 12px 0; font-size: 14px; }
+        .climate-table td:first-child { color: var(--text-secondary); }
+        .climate-table td:last-child { font-weight: 600; text-align: right; }
+
+        /* ===== DEFENCE ===== */
+        .defence-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .defence-card {
+            background: var(--bg-card); border: 1px solid var(--divider);
+            border-radius: var(--radius-md); padding: 26px 26px 26px 30px;
+            position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .defence-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+        .defence-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--accent-terra); }
+        .d-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-terra); display: block; margin-bottom: 8px; }
+        .defence-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .defence-card p  { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+        /* ===== TRANSPORT ===== */
+        .metro-lines { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 36px; }
+        .metro-card { background: var(--bg-card); border: 1px solid var(--divider); border-radius: var(--radius-sm); padding: 22px; display: flex; gap: 16px; align-items: flex-start; }
+        .metro-badge { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #fff; flex-shrink: 0; }
+        .metro-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .metro-card p  { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+        /* ===== UNIVERSITIES ===== */
+        .uni-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .uni-item { background: var(--bg-card); border: 1px solid var(--divider); border-radius: var(--radius-sm); padding: 22px; display: flex; align-items: flex-start; gap: 18px; }
+        .uni-rank { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 900; color: var(--accent-cream); line-height: 1; min-width: 34px; flex-shrink: 0; }
+        [data-theme="dark"] .uni-rank { color: var(--accent-terra); }
+        .uni-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+        .uni-item p  { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+        /* ===== FOOD ===== */
+        .food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .food-text h3 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; margin-bottom: 16px; line-height: 1.2; }
+        .food-text > p { color: var(--text-secondary); margin-bottom: 24px; line-height: 1.75; font-size: 15px; }
+        .food-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--divider); }
+        .food-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .food-bullet { width: 6px; height: 6px; background: var(--accent-terra); border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+        .food-item strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+        .food-item span   { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+        .food-img-wrap { position: relative; }
+        .food-img-wrap img { border-radius: var(--radius-md); box-shadow: var(--shadow-lg); width: 100%; }
+        .food-badge { position: absolute; bottom: -16px; left: -16px; background: var(--accent-red); color: #fff; padding: 14px 22px; border-radius: 14px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow-md); line-height: 1.4; }
+        .food-badge small { display: block; font-weight: 400; font-size: 11px; opacity: 0.8; margin-top: 1px; }
+
+        /* ===== PERSONS ===== */
+        .persons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .person-card { background: var(--bg-card); border: 1px solid var(--divider); border-radius: var(--radius-md); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+        .person-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+        .person-avatar { height: 100px; background: linear-gradient(135deg, var(--accent-cream), var(--accent-terra)); display: flex; align-items: center; justify-content: center; }
+        .person-initials { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; color: rgba(255,255,255,0.8); letter-spacing: -1px; }
+        .person-info { padding: 20px; }
+        .person-role { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-terra); margin-bottom: 4px; }
+        .person-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 7px; }
+        .person-info p  { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+        /* ===== PARKS ===== */
+        .parks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .park-card { background: var(--bg-card); border: 1px solid var(--divider); border-radius: var(--radius-md); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+        .park-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+        .park-img { height: 180px; object-fit: cover; width: 100%; display: block; background: var(--accent-cream); }
+        .park-body { padding: 22px; }
+        .park-tag { display: inline-block; background: var(--accent-cream); color: var(--accent-sienna); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 3px 9px; border-radius: 100px; margin-bottom: 8px; }
+        .park-body h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+        .park-body p  { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+        /* ===== QUOTE ===== */
+        .quote-block { background: var(--bg-dark); padding: 100px 28px; text-align: center; }
+        .quote-text { font-family: 'Playfair Display', serif; font-size: clamp(22px, 4vw, 44px); color: var(--accent-cream); max-width: 780px; margin: 0 auto 20px; line-height: 1.35; font-style: italic; font-weight: 400; }
+        [data-theme="dark"] .quote-text { color: rgba(240,217,192,0.75); }
+        .quote-author { font-size: 12px; color: rgba(240,217,192,0.35); letter-spacing: 2.5px; text-transform: uppercase; }
+
+        /* ===== FOOTER ===== */
+        footer { background: var(--bg-dark); color: var(--text-on-dark); padding: 80px 0 40px; }
+        .footer-inner { max-width: var(--container-width); margin: 0 auto; padding: 0 28px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 60px; border-bottom: 1px solid rgba(240,217,192,0.08); }
+        .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; margin-bottom: 12px; }
+        .footer-brand-desc { font-size: 13px; color: rgba(240,217,192,0.4); line-height: 1.7; max-width: 240px; }
+        .footer-col h5 { color: rgba(240,217,192,0.85); margin-bottom: 18px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; }
+        .footer-col a { display: block; color: rgba(240,217,192,0.4); font-size: 13px; margin-bottom: 10px; transition: color 0.2s; }
+        .footer-col a:hover { color: rgba(240,217,192,0.9); }
+        .copyright { text-align: center; padding-top: 28px; font-size: 11px; color: rgba(240,217,192,0.22); letter-spacing: 0.5px; }
+
+        /* ===== REVEAL ===== */
+        .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.75s ease-out, transform 0.75s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ===== KEYFRAMES ===== */
+        @keyframes fadeUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes bounce { 0%,100% { transform:translateX(-50%) translateY(0); } 40% { transform:translateX(-50%) translateY(-10px); } 60% { transform:translateX(-50%) translateY(-5px); } }
+        @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .bento-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .bento-card.tall { grid-row: span 1; height: 380px; }
+            .bento-card.wide { grid-column: span 2; }
+            .defence-grid { grid-template-columns: 1fr 1fr; }
+            .info-grid { grid-template-columns: 1fr 1fr; }
+            .timeline-line { left: 20px; }
+            .timeline-item { flex-direction: column; align-items: flex-start; margin-left: 46px; }
+            .timeline-item:nth-child(odd) .timeline-content { margin-left: 0; }
+            .timeline-content { width: 100%; }
+            .timeline-dot { left: 20px; top: 24px; }
+            .map-interface { flex-direction: column; height: auto; }
+            .map-visual { height: 380px; }
+            .climate-grid { grid-template-columns: 1fr; gap: 36px; }
+            .uni-list { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .bento-card.wide { grid-column: span 1; }
+            .tab-content { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .persons-grid { grid-template-columns: 1fr 1fr; }
+            .parks-grid { grid-template-columns: 1fr 1fr; }
+            .defence-grid { grid-template-columns: 1fr; }
+            .metro-lines { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .climate-months { grid-template-columns: repeat(4, 1fr); }
+            .hero-meta { gap: 20px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .food-badge { position: static; margin-top: 20px; display: inline-block; }
+        }
+        @media (max-width: 480px) {
+            .persons-grid { grid-template-columns: 1fr; }
+            .parks-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+    <div class="nav-container">
+        <a href="#" class="brand"><span class="brand-dot"></span>ANKARA</a>
+        <nav class="nav-links">
+            <a href="#tarihce">Tarihçe</a>
+            <a href="#cografya">Coğrafya</a>
+            <a href="#ilceler">Keşfet</a>
+            <a href="#kultur">Kültür</a>
+            <a href="#ekonomi">Ekonomi</a>
+            <a href="#egitim">Eğitim</a>
+            <a href="#yemek">Gastronomi</a>
+        </nav>
+        <div class="nav-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">
+                <span class="t-lbl sun">G</span>
+                <span class="t-lbl moon">K</span>
+            </button>
+            <div class="flag-icon" title="Türkiye Cumhuriyeti">
+                <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="1200" height="800" fill="#E30A17"/>
+                    <circle cx="444" cy="400" r="200" fill="#ffffff"/>
+                    <circle cx="480" cy="400" r="160" fill="#E30A17"/>
+                    <polygon fill="#ffffff" transform="rotate(-15 745 400)" points="745,286 788,430 670,342 820,342 702,430"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg" id="parallax-bg"></div>
+    <div class="hero-content">
+        <span class="hero-badge">Türkiye Cumhuriyeti &middot; Başkent</span>
+        <h1 class="display-text">Bozkırın<br>Kalbinde<br>Bir Şehir.</h1>
+        <p class="hero-sub">Hititlerden Cumhuriyet'e uzanan dört bin yıllık tarih. Türkiye'nin siyasi, kültürel ve bilimsel merkezi.</p>
+        <div class="hero-meta">
+            <div class="hero-meta-item"><strong>5.7M+</strong><span>Nüfus</span></div>
+            <div class="hero-meta-item"><strong>978m</strong><span>Rakım</span></div>
+            <div class="hero-meta-item"><strong>1923</strong><span>Başkent</span></div>
+            <div class="hero-meta-item"><strong>25</strong><span>İlçe</span></div>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+        </svg>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar reveal">
+    <div class="stat-item"><h4>4.</h4><span>Türkiye'de Büyüklük</span></div>
+    <div class="stat-item"><h4>25.706 km²</h4><span>Yüzölçümü</span></div>
+    <div class="stat-item"><h4>29</h4><span>Üniversite</span></div>
+    <div class="stat-item"><h4>10+</h4><span>Savunma Kuruluşu</span></div>
+    <div class="stat-item"><h4>4 Hat</h4><span>Metro Ağı</span></div>
+</div>
+
+<!-- TARİHÇE -->
+<section class="timeline-section" id="tarihce">
+    <div class="container">
+        <div class="section-header center">
+            <span class="eyebrow">Tarihçe</span>
+            <h2 class="section-title reveal">Zamanın İçinden</h2>
+            <p class="section-subtitle reveal">Hititlerden Cumhuriyet'e uzanan dört bin yıllık kesintisiz miras.</p>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="year-badge">M.Ö. 2000</span>
+                    <h3>Hattiler &amp; Hititler</h3>
+                    <p>Ankara'nın ilk yerleşimleri Hatti kültürüne uzanır. Hitit döneminde önemli bir ticaret merkezi olan şehir, "Ancyra" (çapa) adıyla anılmaya başlandı.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="year-badge">M.Ö. 700</span>
+                    <h3>Frigler &amp; Gordion</h3>
+                    <p>Frigya'nın başkenti Gordion, Ankara yakınında kuruldu. Midas efsanesi bu topraklarda doğdu. Büyük İskender ünlü Gordion Düğümü'nü kılıçla çözdü.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="year-badge">M.Ö. 25</span>
+                    <h3>Roma Dönemi</h3>
+                    <p>Galatya eyaletinin başkenti Ancyra, Roma döneminde büyük gelişim gösterdi. Augustus Tapınağı bu dönemde inşa edildi; üzerindeki yazıtlar bugün hâlâ okunabilmektedir.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="year-badge">1073</span>
+                    <h3>Selçuklu Hakimiyeti</h3>
+                    <p>Malazgirt Zaferi'nin ardından Türkler Ankara'yı fethetti. Şehir, Anadolu Selçuklu Devleti'nin önemli merkezlerinden biri haline geldi.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="year-badge">1356</span>
+                    <h3>Osmanlı Dönemi</h3>
+                    <p>Osmanlı topraklarına katılan şehir, sof kumaşı ve tiftik üretimiyle ticaret merkezi oldu. Hacı Bayram Veli bu dönemde şehrin manevi mimarı oldu.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="year-badge">1402</span>
+                    <h3>Ankara Muharebesi</h3>
+                    <p>Yıldırım Bayezid ile Timur arasındaki savaş Ankara ovasında yaşandı; Osmanlı'da "Fetret Devri" olarak bilinen dönemin başlamasına yol açtı.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="year-badge">1919</span>
+                    <h3>Milli Mücadele</h3>
+                    <p>Mustafa Kemal Paşa'nın karşılandığı şehir, milletin kurtuluş karargahı oldu. TBMM 23 Nisan 1920'de Ankara'da açıldı.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="year-badge">1923</span>
+                    <h3>Başkent İlanı</h3>
+                    <p>13 Ekim 1923'te TBMM kararıyla Türkiye Cumhuriyeti'nin başkenti ilan edildi. Jansen Planı ile modern bir başkente dönüşüm başladı.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COĞRAFYA -->
+<section class="container" id="cografya">
+    <div class="section-header">
+        <span class="eyebrow">Coğrafya &amp; İklim</span>
+        <h2 class="section-title reveal">Bozkırın Ortasında</h2>
+        <p class="section-subtitle reveal">İç Anadolu'nun yüksek platosunda 978 metre rakımda konumlanan Ankara, dört mevsimin tüm sertliğiyle yaşandığı özgün bir coğrafyaya sahiptir.</p>
+    </div>
+    <div class="climate-grid reveal">
+        <div>
+            <p class="climate-block-title">Aylık Ortalama Sıcaklık</p>
+            <div class="climate-months">
+                <div class="climate-month"><span class="m-name">Oca</span><span class="m-temp">0°</span><span class="m-type">Kar</span></div>
+                <div class="climate-month"><span class="m-name">Şub</span><span class="m-temp">2°</span><span class="m-type">Kar</span></div>
+                <div class="climate-month"><span class="m-name">Mar</span><span class="m-temp">7°</span><span class="m-type">Yağ.</span></div>
+                <div class="climate-month"><span class="m-name">Nis</span><span class="m-temp">12°</span><span class="m-type">Yağ.</span></div>
+                <div class="climate-month"><span class="m-name">May</span><span class="m-temp">17°</span><span class="m-type">Ilık</span></div>
+                <div class="climate-month"><span class="m-name">Haz</span><span class="m-temp">22°</span><span class="m-type">Kuru</span></div>
+                <div class="climate-month"><span class="m-name">Tem</span><span class="m-temp">25°</span><span class="m-type">Sıcak</span></div>
+                <div class="climate-month"><span class="m-name">Ağu</span><span class="m-temp">25°</span><span class="m-type">Sıcak</span></div>
+                <div class="climate-month"><span class="m-name">Eyl</span><span class="m-temp">20°</span><span class="m-type">Ilık</span></div>
+                <div class="climate-month"><span class="m-name">Eki</span><span class="m-temp">14°</span><span class="m-type">Yağ.</span></div>
+                <div class="climate-month"><span class="m-name">Kas</span><span class="m-temp">7°</span><span class="m-type">Yağ.</span></div>
+                <div class="climate-month"><span class="m-name">Ara</span><span class="m-temp">2°</span><span class="m-type">Kar</span></div>
+            </div>
+            <p class="climate-note">Karasal iklim: yazlar sıcak ve kurak, kışlar soğuk ve karlı. Yıllık ortalama yağış 407 mm.</p>
+        </div>
+        <div>
+            <p class="climate-block-title">Coğrafi Veriler</p>
+            <table class="climate-table">
+                <tr><td>Koordinatlar</td><td>39°55' K &mdash; 32°52' D</td></tr>
+                <tr><td>Rakım</td><td>978 metre</td></tr>
+                <tr><td>Yüzölçümü</td><td>25.706 km²</td></tr>
+                <tr><td>İklim Tipi</td><td>BSk &mdash; Karasal step</td></tr>
+                <tr><td>Yıllık Yağış</td><td>~407 mm</td></tr>
+                <tr><td>En Soğuk Ay</td><td>Ocak (ort. 0 °C)</td></tr>
+                <tr><td>En Sıcak Ay</td><td>Temmuz (ort. 25 °C)</td></tr>
+                <tr><td>Önemli Göller</td><td>Mogan, Eymir, İkizce</td></tr>
+                <tr><td>Komşu İller</td><td>Çankırı, Bolu, Eskişehir, Konya, Kırıkkale</td></tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- HARİTA -->
+<section class="map-section" id="harita">
+    <div class="container" style="padding-top:0; padding-bottom:0;">
+        <span class="eyebrow">İnteraktif Keşif</span>
+        <h2 class="section-title">Şehri Keşfet</h2>
+        <div class="map-interface">
+            <div class="map-visual">
+                <div class="map-point active" style="top:40%; left:45%;" data-target="map-kizilay"><span class="tooltip">Kızılay</span></div>
+                <div class="map-point" style="top:55%; left:42%;" data-target="map-cankaya"><span class="tooltip">Çankaya</span></div>
+                <div class="map-point" style="top:30%; left:48%;" data-target="map-ulus"><span class="tooltip">Ulus &amp; Kale</span></div>
+                <div class="map-point" style="top:80%; left:40%;" data-target="map-golbasi"><span class="tooltip">Gölbaşı</span></div>
+                <div class="map-point" style="top:45%; left:20%;" data-target="map-aoc"><span class="tooltip">AOÇ</span></div>
+                <div class="map-point" style="top:18%; left:55%;" data-target="map-beypazari"><span class="tooltip">Beypazarı</span></div>
+                <svg style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;opacity:0.12;">
+                    <path d="M0,50 Q200,100 400,300 T800,400" stroke="rgba(240,217,192,1)" stroke-width="1" fill="none"/>
+                    <circle cx="50%" cy="50%" r="160" stroke="rgba(240,217,192,1)" stroke-width="0.8" fill="none" stroke-dasharray="5,6"/>
+                    <circle cx="50%" cy="50%" r="80"  stroke="rgba(240,217,192,1)" stroke-width="0.5" fill="none" stroke-dasharray="3,7"/>
+                </svg>
+                <span class="map-label">Ankara Şehir Merkezi</span>
+            </div>
+            <div class="map-details">
+                <div id="map-kizilay" class="detail-card active"><h3>Kızılay Meydanı</h3><p>Şehrin tam merkezi. Metro hatları, otobüsler ve insanların kesişim noktası. Güvenpark'ın ağaçları ile çevresindeki AVM'ler arasında hiç uyumayan bir bölge.</p></div>
+                <div id="map-cankaya" class="detail-card"><h3>Çankaya &amp; Atakule</h3><p>Cumhuriyetin yönetim merkezi. Çankaya Köşkü, Botanik Parkı ve Atakule'den tüm şehre kuşbakışı görünüm. Büyükelçilikler bu semtte yoğunlaşmıştır.</p></div>
+                <div id="map-ulus" class="detail-card"><h3>Tarihi Ulus</h3><p>Ankara Kalesi'nden gün batımı, Pirinç Han'da antika pazarı, I. TBMM binasında tarih yolculuğu. Roma Augustus Tapınağı ve Hacı Bayram Camii de bu semtte.</p></div>
+                <div id="map-golbasi" class="detail-card"><h3>Gölbaşı Havzası</h3><p>Mogan ve Eymir Gölleri. Hafta sonu kahvaltılarının, kuş gözlemcilerinin ve bisikletçilerin vazgeçilmez adresi. ODTÜ ormanları da bu bölgeye uzanır.</p></div>
+                <div id="map-aoc" class="detail-card"><h3>Atatürk Orman Çiftliği</h3><p>Atatürk'ün 1925'te kurduğu dev çiftlik. Meşhur AOÇ dondurması, bira fabrikası ve süt ürünleri. Şehrin en büyük yeşil alanı.</p></div>
+                <div id="map-beypazari" class="detail-card"><h3>Beypazarı</h3><p>Tarihi konakları, havuçlu şekeri ve el işi gümüşüyle Türkiye turizminin parlayan yıldızı. Osmanlı mirasını yaşatan dar sokakları görülmeye değer.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- İLÇELER (BENTO) -->
+<section class="container" id="ilceler">
+    <div class="section-header">
+        <span class="eyebrow">İlçeler &amp; Semtler</span>
+        <h2 class="section-title reveal">Şehrin Dokusu</h2>
+        <p class="section-subtitle reveal">Ankara'nın kalbi ilçelerinde atar. Her köşe farklı bir hikaye anlatır.</p>
+    </div>
+    <div class="bento-grid reveal">
+        <div class="bento-card tall">
+            <img src="image/cankaya-atakule.jpg" class="bento-bg" alt="Çankaya">
+            <div class="bento-overlay"></div>
+            <div class="bento-content">
+                <h3 class="bento-title">Çankaya</h3>
+                <p class="bento-desc">Şehrin kalbi, bürokrasinin merkezi. Atakule'nin şehri selamladığı, Kuğulu Park'ta mevsimlerin değiştiği yer.</p>
+            </div>
+        </div>
+        <div class="bento-card wide">
+            <img src="image/anitkabir.jpg" class="bento-bg" alt="Anıtkabir">
+            <div class="bento-overlay"></div>
+            <div class="bento-content">
+                <h3 class="bento-title">Anıtkabir</h3>
+                <p class="bento-desc">Rasattepe'de yükselen ebedi istirahatgâh. Aslanlı Yol'dan yürüyen milyonların buluşma noktası.</p>
+            </div>
+        </div>
+        <div class="bento-card">
+            <img src="image/ulus-kale.jpg" class="bento-bg" alt="Ankara Kalesi">
+            <div class="bento-overlay"></div>
+            <div class="bento-content">
+                <h3 class="bento-title">Ulus &amp; Kale</h3>
+                <p class="bento-desc">İlk meclis, Ankara Kalesi ve tarih kokan sokaklar. Eski Ankara'nın ruhu bu semtte yaşar.</p>
+            </div>
+        </div>
+        <div class="bento-card">
+            <img src="image/eymir-golu.jpg" class="bento-bg" alt="Eymir Gölü">
+            <div class="bento-overlay"></div>
+            <div class="bento-content">
+                <h3 class="bento-title">Mogan &amp; Eymir</h3>
+                <p class="bento-desc">Bozkırın mavi gözleri. ODTÜ ormanlarının içinde huzur ve doğa.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PARKLAR -->
+<section style="background:var(--bg-section); border-top:1px solid var(--divider); border-bottom:1px solid var(--divider);">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Parklar &amp; Yeşil Alanlar</span>
+            <h2 class="section-title reveal">Bozkırda Nefes</h2>
+            <p class="section-subtitle reveal">Karasal iklimine rağmen Ankara, büyük parkları ve gölleriyle şaşırtıcı bir yeşil örtüye sahiptir.</p>
+        </div>
+        <div class="parks-grid reveal">
+            <div class="park-card">
+                <img src="image/aoc-ciftlik.jpg" class="park-img" alt="Atatürk Orman Çiftliği">
+                <div class="park-body"><span class="park-tag">Tarihi Park</span><h4>Atatürk Orman Çiftliği</h4><p>1925'te kurulan 4.500 dönümlük alan. Çiftlik, gölcük ve meşhur AOÇ markasıyla Ankara'nın simgelerinden. Ücretsiz ziyaret edilebilir.</p></div>
+            </div>
+            <div class="park-card">
+                <img src="image/eymir-golu.jpg" class="park-img" alt="Eymir Gölü">
+                <div class="park-body"><span class="park-tag">Göl &amp; Doğa</span><h4>Eymir Gölü</h4><p>ODTÜ ormanlarının içinde saklı 1.300 dönümlük göl. Yürüyüş parkurları, kano ve kuş gözlemi. Şehir merkezine 20 dakika.</p></div>
+            </div>
+            <div class="park-card">
+                <img src="image/mogan-golu.jpg" class="park-img" alt="Mogan Gölü">
+                <div class="park-body"><span class="park-tag">Göl &amp; Piknik</span><h4>Mogan Gölü</h4><p>Gölbaşı ilçesindeki doğal gölde su sporları, restoran teras ve yürüyüş yolları. Hafta sonlarının vazgeçilmez dinlenme noktası.</p></div>
+            </div>
+            <div class="park-card">
+                <img src="image/segmenler-park.jpg" class="park-img" alt="Seğmenler Parkı">
+                <div class="park-body"><span class="park-tag">Şehir Parkı</span><h4>Seğmenler Parkı</h4><p>Çankaya'nın ortasında uzun yürüyüş yolları, su kanalları ve ağaçlıklı dinlenme alanlarıyla şehirlinin nefes aldığı yeşil hat.</p></div>
+            </div>
+            <div class="park-card">
+                <img src="image/botanik-park.jpg" class="park-img" alt="Botanik Parkı">
+                <div class="park-body"><span class="park-tag">Botanik</span><h4>Botanik Parkı</h4><p>Türkiye'nin en kapsamlı botanik koleksiyonlarından birini barındırır. Her mevsim farklı renk sunan gül bahçeleri özellikle ünlüdür.</p></div>
+            </div>
+            <div class="park-card">
+                <img src="image/genclik-park.jpg" class="park-img" alt="Gençlik Parkı">
+                <div class="park-body"><span class="park-tag">Tarihi Park</span><h4>Gençlik Parkı</h4><p>1943'te açılan tarihi park. Lunapark, gondol gölü ve açık hava sahnesiyle kuşakların büyüdüğü yer. Ulus'un kültürel simgesi.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KÜLTÜR & SANAT -->
+<section class="container" id="kultur">
+    <div class="section-header">
+        <span class="eyebrow">Kültür &amp; Sanat</span>
+        <h2 class="section-title reveal">Cumhuriyetin Sanat Başkenti</h2>
+        <p class="section-subtitle reveal">Opera, senfoni ve müze zenginliğiyle Ankara, Türkiye'nin kültürel birikimini taşıyan şehirdir.</p>
+    </div>
+    <div class="tabs-header reveal">
+        <button class="tab-btn active" onclick="openTab(event,'Muzik')">Müzik &amp; Sahne</button>
+        <button class="tab-btn" onclick="openTab(event,'Muzeler')">Müzeler</button>
+        <button class="tab-btn" onclick="openTab(event,'Modern')">Modern Sanat</button>
+        <button class="tab-btn" onclick="openTab(event,'Mimari')">Mimari</button>
+    </div>
+    <div id="Muzik" class="tab-content active">
+        <div class="art-card"><img src="image/cso-ada.jpg" class="art-img" alt="CSO Ada"><div class="art-info"><span class="art-tag">Senfoni</span><h3>CSO Ada Ankara</h3><p>Dünyanın en iyi akustiğine sahip salonlarından biri. Cumhurbaşkanlığı Senfoni Orkestrası'nın yeni evi.</p></div></div>
+        <div class="art-card"><img src="image/opera-binasi.jpg" class="art-img" alt="Opera"><div class="art-info"><span class="art-tag">Opera &amp; Bale</span><h3>Ankara Devlet Opera ve Balesi</h3><p>1940'ta kurulan Türkiye'nin ilk devlet opera topluluğu. Cumhuriyet döneminin kültürel mirasının simgesi.</p></div></div>
+        <div class="art-card"><img src="image/bilkent-odeon.jpg" class="art-img" alt="Bilkent Odeon"><div class="art-info"><span class="art-tag">Açık Hava</span><h3>Bilkent Odeon</h3><p>Yaz akşamlarının vazgeçilmez konser alanı. Uluslararası isimler bu sahnede Ankara'yı selamlıyor.</p></div></div>
+    </div>
+    <div id="Muzeler" class="tab-content">
+        <div class="art-card"><img src="image/anadolu-medeniyetleri.jpg" class="art-img" alt="Anadolu Medeniyetleri"><div class="art-info"><span class="art-tag">Tarih</span><h3>Anadolu Medeniyetleri Müzesi</h3><p>Avrupa'nın "Yılın Müzesi" ödülünü kazanan bu müze, Paleolitik'ten Osmanlı dönemine Anadolu tarihini sergiler.</p></div></div>
+        <div class="art-card"><img src="image/tbmm-binasi.jpg" class="art-img" alt="II. TBMM"><div class="art-info"><span class="art-tag">Cumhuriyet</span><h3>II. TBMM — Cumhuriyet Müzesi</h3><p>Kurtuluş Savaşı ve Cumhuriyetin kuruluş yıllarına tanıklık eden tarihi bina, bugün müze olarak ziyarete açıktır.</p></div></div>
+        <div class="art-card"><img src="image/etnografya-muzesi.jpg" class="art-img" alt="Etnografya"><div class="art-info"><span class="art-tag">Kültür</span><h3>Etnografya Müzesi</h3><p>Türk sanatı ve folklorunun nadide eserlerini barındırır. Atatürk'ün naaşının 1938–1953 yılları arasında burada yattığı yer olma özelliği taşır.</p></div></div>
+    </div>
+    <div id="Modern" class="tab-content">
+        <div class="art-card"><img src="image/cermodern.jpg" class="art-img" alt="CerModern"><div class="art-info"><span class="art-tag">Çağdaş Sanat</span><h3>CerModern</h3><p>Eski TCDD tren bakım atölyesinden dönüştürülen kültür merkezi. Sergi, konser, film gösterimi ve sanat atölyeleriyle şehrin önemli odaklarından.</p></div></div>
+        <div class="art-card"><div class="art-img-ph" style="background:linear-gradient(135deg,var(--accent-cream),#D4A574);"><span>Hacettepe Sanat Galerisi</span></div><div class="art-info"><span class="art-tag">Galeri</span><h3>Hacettepe Sanat Galerisi</h3><p>Köklü güzel sanatlar fakültesinin galerisi. Yerli ve uluslararası sergiler, öğrenci atölye gösterimleriyle sürekli canlı bir program sunar.</p></div></div>
+        <div class="art-card"><div class="art-img-ph" style="background:linear-gradient(135deg,#3D2410,#8B4513);"><span style="color:rgba(240,217,192,0.4);">Ankara Film Festivali</span></div><div class="art-info"><span class="art-tag">Sinema</span><h3>Ankara Film Festivali</h3><p>Türkiye'nin en köklü film festivallerinden biri. Her yıl ulusal ve uluslararası yapımları izleyiciyle buluşturur.</p></div></div>
+    </div>
+    <div id="Mimari" class="tab-content">
+        <div class="art-card"><img src="image/kocatepe-camii.jpg" class="art-img" alt="Kocatepe"><div class="art-info"><span class="art-tag">Dinî Mimari</span><h3>Kocatepe Camii</h3><p>1987'de tamamlanan Neo-Osmanlı cami. Dört minaresiyle Ankara siluetinin ayrılmaz parçası. Alt katında AVM ve otopark bulunması dönemin özgün bir detayıdır.</p></div></div>
+        <div class="art-card"><img src="image/augustus-tapinagi.jpg" class="art-img" alt="Augustus Tapınağı"><div class="art-info"><span class="art-tag">Roma Mimarisi</span><h3>Augustus Tapınağı</h3><p>M.Ö. 25'e tarihlenen tapınak, Roma döneminden kalan en önemli anıttır. Res Gestae yazıtı dünyada yalnızca bu yapıda korunmaktadır.</p></div></div>
+        <div class="art-card"><img src="image/anitkabir-detay.jpg" class="art-img" alt="Anıtkabir"><div class="art-info"><span class="art-tag">Cumhuriyet Mimarisi</span><h3>Anıtkabir</h3><p>Emin Onat ve Orhan Arda tasarımı. Hitit motiflerini modern mimariyle harmanlayan yapı, 1953'ten bu yana her yıl milyonlarca ziyaretçi çekmektedir.</p></div></div>
+    </div>
+</section>
+
+<!-- EKONOMİ -->
+<section style="background:var(--bg-section); border-top:1px solid var(--divider);" id="ekonomi">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Ekonomi</span>
+            <h2 class="section-title reveal">Savunmadan Teknolojiye</h2>
+            <p class="section-subtitle reveal">Ankara, Türkiye savunma sanayisinin kalbidir. ASELSAN, ROKETSAN ve TAI gibi küresel ölçekte tanınan kuruluşlar burada konuşlanmıştır.</p>
+        </div>
+        <div class="defence-grid reveal">
+            <div class="defence-card"><span class="d-tag">Elektronik Sistemler</span><h4>ASELSAN</h4><p>1975'te kurulan Türkiye'nin en büyük savunma elektroniği şirketi. Radar, haberleşme, elektronik harp ve optronik alanlarında dünyaca tanınan ürünler üretir.</p></div>
+            <div class="defence-card"><span class="d-tag">Roket &amp; Füze</span><h4>ROKETSAN</h4><p>Türk yapımı roket ve füze sistemlerinin merkezi. ÇAKIR, UMTAS ve HİSAR gibi stratejik silah sistemleri burada üretilmektedir.</p></div>
+            <div class="defence-card"><span class="d-tag">Havacılık &amp; Uzay</span><h4>TUSAŞ / TAI</h4><p>Türk Havacılık ve Uzay Sanayii. ANKA insansız hava aracı ve milli muharip uçak KAAN'ın üretildiği tesis. Uzay programına da katkı sağlamaktadır.</p></div>
+            <div class="defence-card"><span class="d-tag">Sistem Entegrasyonu</span><h4>STM</h4><p>Savunma Teknolojileri Mühendislik. Deniz sistemleri, insansız platformlar ve siber güvenlik alanında hızla büyüyen bir kuruluş.</p></div>
+            <div class="defence-card"><span class="d-tag">Organize Sanayi</span><h4>OSTİM OSB</h4><p>Türkiye'nin en büyük küçük sanayi sitelerinden. 6.000'den fazla işletmesiyle Ankara sanayisinin omurgası ve savunma tedarik zincirinin kritik noktası.</p></div>
+            <div class="defence-card"><span class="d-tag">Teknoloji Üretimi</span><h4>İvedik OSB</h4><p>Otomotiv yan sanayi, makine imalatı ve yüksek teknoloji üretim tesisleri bu bölgede yoğunlaşmıştır. Türkiye'nin önde gelen sanayi bölgelerinden.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- EĞİTİM -->
+<section class="container" id="egitim">
+    <div class="section-header">
+        <span class="eyebrow">Eğitim</span>
+        <h2 class="section-title reveal">Türkiye'nin Akademi Başkenti</h2>
+        <p class="section-subtitle reveal">29 üniversitesiyle Ankara, Türkiye'nin en yoğun yükseköğretim merkezidir.</p>
+    </div>
+    <div class="uni-list reveal">
+        <div class="uni-item"><span class="uni-rank">01</span><div><h4>Orta Doğu Teknik Üniversitesi (ODTÜ)</h4><p>1956 kuruluşlu. Dünyanın en iyi 500 üniversitesi arasında. Anıtlı ormanı ve gölleriyle bir kampüs şehri.</p></div></div>
+        <div class="uni-item"><span class="uni-rank">02</span><div><h4>Hacettepe Üniversitesi</h4><p>1967 kuruluşlu. Tıp, eczacılık ve güzel sanatlarda köklü kurum. Uluslararası araştırma merkezleriyle öne çıkar.</p></div></div>
+        <div class="uni-item"><span class="uni-rank">03</span><div><h4>Ankara Üniversitesi</h4><p>1946 kuruluşlu, Cumhuriyetin ilk üniversitesi. Hukuk, siyasal bilgiler ve veterinerlik fakülteleri Türkiye'de kurulan ilk yüksekokullar arasındadır.</p></div></div>
+        <div class="uni-item"><span class="uni-rank">04</span><div><h4>Bilkent Üniversitesi</h4><p>1984'te kurulan Türkiye'nin ilk özel üniversitesi. Dünyanın en iyi 300 üniversitesi arasında. Uluslararası akademisyen profiliyle öne çıkar.</p></div></div>
+        <div class="uni-item"><span class="uni-rank">05</span><div><h4>Gazi Üniversitesi</h4><p>Öğretmen yetiştirme geleneğinden gelen köklü kurum. Mühendislik, tıp ve eğitim fakülteleriyle Türkiye'nin büyük üniversitelerinden.</p></div></div>
+        <div class="uni-item"><span class="uni-rank">06</span><div><h4>TED Üniversitesi</h4><p>2009 kuruluşlu. Liberal sanatlar ve bilim odaklı uluslararası müfredatıyla öne çıkan, büyüyen bir kurum.</p></div></div>
+    </div>
+    <div class="info-grid reveal" style="margin-top:32px;">
+        <div class="info-card"><div class="info-card-icon"><span>ÜNİ</span></div><h4>Öğrenci Nüfusu</h4><p>Ankara'da yaklaşık 600.000 üniversite öğrencisi bulunmaktadır. Bu rakam şehir nüfusunun %10'undan fazlasına karşılık gelir.</p></div>
+        <div class="info-card"><div class="info-card-icon"><span>AR-GE</span></div><h4>Araştırma Merkezleri</h4><p>TÜBİTAK, Türk Patent Enstitüsü ve onlarca ulusal araştırma kuruluşu Ankara'dadır. Ar-Ge harcamalarında Türkiye'nin birinci ilidir.</p></div>
+        <div class="info-card"><div class="info-card-icon"><span>KTP</span></div><h4>Millî Kütüphane</h4><p>Türkiye'nin en büyük kütüphanesi. 3 milyon kitap, 120.000 el yazması ve kültürel mirasın dijital arşivini barındırır.</p></div>
+    </div>
+</section>
+
+<!-- ULAŞIM -->
+<section style="background:var(--bg-section); border-top:1px solid var(--divider);" id="ulasim">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Ulaşım</span>
+            <h2 class="section-title reveal">Şehrin Damarları</h2>
+            <p class="section-subtitle reveal">Metro, otobüs, Yüksek Hızlı Tren ve hava yoluyla Ankara; hem içeriden hem dışarıdan sıkı sıkıya bağlı bir ulaşım ağına sahiptir.</p>
+        </div>
+        <div class="metro-lines reveal">
+            <div class="metro-card"><div class="metro-badge" style="background:#C0392B;">M1</div><div><h4>Kızılay — Koru Hattı</h4><p>13 istasyon. Batıkent'ten Kızılay'a uzanan ilk metro hattı. Günde 400.000 yolcu taşır.</p></div></div>
+            <div class="metro-card"><div class="metro-badge" style="background:#1A5276;">M2</div><div><h4>OSB — Törekent Hattı</h4><p>12 istasyon. Çankaya ve güney koridorunu Keçiören'e bağlar. Aktarma noktası: Kızılay.</p></div></div>
+            <div class="metro-card"><div class="metro-badge" style="background:#1E7A45;">M3</div><div><h4>Keçiören Metro Hattı</h4><p>9 istasyon. Sıhhiye'den Keçiören'e uzanan hat. Kuzey ilçelere erişimi sağlar.</p></div></div>
+            <div class="metro-card"><div class="metro-badge" style="background:#6E4226;">M4</div><div><h4>AŞTİ — Natoyolu Hattı</h4><p>7 istasyon. Otogarı merkeze bağlar. Yeni etaplarda genişleme devam ediyor.</p></div></div>
+        </div>
+        <div class="info-grid reveal">
+            <div class="info-card"><div class="info-card-icon"><span>YHT</span></div><h4>Yüksek Hızlı Tren</h4><p>Ankara–İstanbul (4,5 saat), Ankara–Konya ve Ankara–Eskişehir hatları işletimdedir. Sivas bağlantısı da tamamlanmıştır.</p></div>
+            <div class="info-card"><div class="info-card-icon"><span>HAV</span></div><h4>Esenboğa Havalimanı</h4><p>Türkiye'nin ikinci büyük havalimanı. Yılda 20 milyon yolcu kapasitesi. 60'tan fazla şehre doğrudan bağlantı sağlar.</p></div>
+            <div class="info-card"><div class="info-card-icon"><span>EGO</span></div><h4>EGO &amp; Dolmuş</h4><p>500'den fazla hat işleten EGO Genel Müdürlüğü. AnkaraKart ile tüm toplu taşıma entegre şekilde çalışmaktadır.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- GASTRONOMİ -->
+<section class="container" id="yemek">
+    <div class="section-header">
+        <span class="eyebrow">Gastronomi</span>
+        <h2 class="section-title reveal">Ankara Sofrası</h2>
+        <p class="section-subtitle reveal">Sof kumaşı tüccarlarından kalan ticaret geleneği lezzetlere de yansımıştır. Ankara'nın sofrası hem sokak hem de köklü mutfak kültürünü bir arada sunar.</p>
+    </div>
+    <div class="food-grid reveal">
+        <div class="food-text">
+            <h3>Simidden Aspavaya<br>Ankara Mutfağı</h3>
+            <p>Ankara'da aç kalmak mümkün değildir. Sokaklar pekmezle harmanlanmış gevrek simit kokar; akşamları ise soslu, soğanlı, kaşarlı dürüm yemek bir şehir ritüeline dönüşmüştür.</p>
+            <div class="food-item"><div class="food-bullet"></div><div><strong>Ankara Aspavası</strong><span>Türkiye'nin en kalabalık döner ve dürüm kültürü. Kızılay ve Ulus'ta her köşede bulunur.</span></div></div>
+            <div class="food-item"><div class="food-bullet"></div><div><strong>Ankara Simidi</strong><span>İstanbul simitinden farklı: daha koyu kavrulmuş, daha çıtır, üzeri kalın susam kaplı.</span></div></div>
+            <div class="food-item"><div class="food-bullet"></div><div><strong>Beypazarı Havucu</strong><span>Coğrafi işaretli sarı havuç. Ankara şekeri de bu bölgeden çıkar. Ülke genelinde tescilli lezzet.</span></div></div>
+            <div class="food-item"><div class="food-bullet"></div><div><strong>Çubuk Turşusu</strong><span>Çubuk ilçesinden çıkan fermente hıyar turşusu. Coğrafi işaretli Türk mutfağı mirası.</span></div></div>
+            <div class="food-item"><div class="food-bullet"></div><div><strong>Ankara Tava</strong><span>Ankara'ya özgü kuzu yemeği. Sebzelerle fırında yavaş pişirilen, sofranın taç yemeği.</span></div></div>
+        </div>
+        <div class="food-img-wrap">
+            <img src="image/simit-cay.jpg" alt="Ankara Simidi ve Çay">
+            <div class="food-badge">Çay &amp; Simit<small>Ankara'nın vazgeçilmez ikilisi</small></div>
+        </div>
+    </div>
+</section>
+
+<!-- ÖNEMLI KİŞİLER -->
+<section style="background:var(--bg-section); border-top:1px solid var(--divider);">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Önemli Kişiler</span>
+            <h2 class="section-title reveal">Ankara'dan Dünyaya</h2>
+            <p class="section-subtitle reveal">Tarih boyunca bu şehirde doğan, büyüyen ya da derin izler bırakan isimler.</p>
+        </div>
+        <div class="persons-grid reveal">
+            <div class="person-card"><div class="person-avatar"><span class="person-initials">HBV</span></div><div class="person-info"><span class="person-role">Tasavvuf Şairi &amp; Velisi</span><h4>Hacı Bayram Veli</h4><p>1352–1430. Ankara doğumlu sûfî şair. Şehrin manevi mimarı sayılır; adına inşa edilen cami bugün hâlâ ziyaret edilmektedir.</p></div></div>
+            <div class="person-card"><div class="person-avatar" style="background:linear-gradient(135deg,#8B4513,#C46E3D);"><span class="person-initials">MS</span></div><div class="person-info"><span class="person-role">Türk Müziği Sanatçısı</span><h4>Müzeyyen Senar</h4><p>1918–2015. Ankara doğumlu Türk müziğinin efsanevi sesi. "Sesin Sultanı" lakabıyla anılan sanatçı, Cumhuriyet döneminin kültürel simgesi.</p></div></div>
+            <div class="person-card"><div class="person-avatar" style="background:linear-gradient(135deg,#2E1C0C,#8B4513);"><span class="person-initials">UM</span></div><div class="person-info"><span class="person-role">Gazeteci &amp; Yazar</span><h4>Uğur Mumcu</h4><p>1942–1993. Araştırmacı gazetecilik alanında Türkiye'nin en tanınan kalemlerinden. Kaleme aldığı soruşturmalar bugün de güncelliğini korumaktadır.</p></div></div>
+            <div class="person-card"><div class="person-avatar" style="background:linear-gradient(135deg,#C46E3D,#EDD5B3);"><span class="person-initials">NBC</span></div><div class="person-info"><span class="person-role">Sinema Yönetmeni</span><h4>Nuri Bilge Ceylan</h4><p>Palme d'Or kazanan Türk yönetmen. Filmlerinde Anadolu bozkırının sessizliği ve melankolisi egemendir.</p></div></div>
+            <div class="person-card"><div class="person-avatar" style="background:linear-gradient(135deg,#5D3010,#C46E3D);"><span class="person-initials">GY</span></div><div class="person-info"><span class="person-role">Nöroşirürji Uzmanı</span><h4>Gazi Yaşargil</h4><p>Nöroşirürji alanını dönüştüren Türk-İsviçreli cerrah. "Modern beyin cerrahisinin babası" olarak tanınır.</p></div></div>
+            <div class="person-card"><div class="person-avatar" style="background:linear-gradient(135deg,#EDD5B3,#C46E3D);"><span class="person-initials">AE</span></div><div class="person-info"><span class="person-role">Şair &amp; Yazar</span><h4>Ahmet Erhan</h4><p>Ankara doğumlu şair ve yazar. Türk şiirinde 1980 kuşağının önemli kalemlerinden; dili yalın ve derin imgelerle kullanan bir ses.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-block">
+    <p class="quote-text">"Ankara, Türkiye'nin değil; dünyanın en güzel başkenti olacaktır."</p>
+    <p class="quote-author">&mdash; Mustafa Kemal Atatürk</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand-name">ANKARA.</div>
+                <p class="footer-brand-desc">Türkiye Cumhuriyeti'nin başkenti. Tarih, kültür ve modern yaşamın kesişim noktası. Hititlerden bugüne dört bin yıllık şehir.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Keşfet</h5>
+                <a href="#tarihce">Tarihçe</a>
+                <a href="#cografya">Coğrafya</a>
+                <a href="#ilceler">İlçeler</a>
+                <a href="#kultur">Kültür &amp; Sanat</a>
+                <a href="#ekonomi">Ekonomi</a>
+                <a href="#egitim">Eğitim</a>
+                <a href="#yemek">Gastronomi</a>
+            </div>
+            <div class="footer-col">
+                <h5>Önemli Linkler</h5>
+                <a href="https://www.ankara.gov.tr/duyurular">Ankara Valiliği</a>
+                <a href="https://www.ankara.bel.tr">Büyükşehir Belediyesi</a>
+                <a href="https://www.ego.gov.tr">EGO Ulaşım</a>
+                <a href="https://kvmgm.ktb.gov.tr/TR-45136/iletisim.html">Müzeler Müdürlüğü</a>
+                <a href="https://esenbogaairport.com/tr-TR/https://esenbogaairport.com/tr-TR/">Esenboğa Havalimanı</a>
+            </div>
+            <div class="footer-col">
+                <h5>İletişim</h5>
+                <a href="#">ankarabilgi@icisleri.gov.tr</a>
+                <a href="#">+90 (312) 306 66 66</a>
+            </div>
+        </div>
+        <p class="copyright">&copy; Atatürk MTAL Proje Sitesi &mdash; Polat Pehlivan.</p>
+    </div>
+</footer>
+
+<script>
+    // THEME TOGGLE
+    const toggle = document.getElementById('themeToggle');
+    const html   = document.documentElement;
+    html.setAttribute('data-theme', localStorage.getItem('ankaragTheme') || 'light');
+    toggle.addEventListener('click', () => {
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('ankaragTheme', next);
+    });
+
+    // PARALLAX
+    window.addEventListener('scroll', () => {
+        const y  = window.pageYOffset;
+        const bg = document.getElementById('parallax-bg');
+        if (bg) bg.style.transform = 'translateY(' + (y * 0.38) + 'px) scale(1.1)';
+        document.querySelector('header').style.boxShadow = y > 50 ? '0 4px 24px rgba(0,0,0,0.1)' : 'none';
+    }, { passive: true });
+
+    // SCROLL REVEAL
+    const ro = new IntersectionObserver((entries, obs) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    // MAP
+    document.querySelectorAll('.map-point').forEach(pt => {
+        pt.addEventListener('mouseenter', () => {
+            document.querySelectorAll('.map-point').forEach(p => p.classList.remove('active'));
+            pt.classList.add('active');
+            const id = pt.getAttribute('data-target');
+            document.querySelectorAll('.detail-card').forEach(c => c.classList.toggle('active', c.id === id));
+        });
+    });
+
+    // TABS
+    function openTab(evt, name) {
+        document.querySelectorAll('.tab-content').forEach(tc => { tc.style.display='none'; tc.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        var el = document.getElementById(name);
+        el.style.display = 'grid';
+        setTimeout(function() { el.classList.add('active'); }, 10);
+        evt.currentTarget.classList.add('active');
+    }
+</script>
+</body>
+</html>
